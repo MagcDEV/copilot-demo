@@ -14,18 +14,26 @@ A command-line database assistant powered by GitHub Copilot SDK that allows you 
 ## Prerequisites
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download)
+- [GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installed and authenticated
+- A [GitHub Copilot subscription](https://github.com/features/copilot#pricing)
 - A SQL Server or Azure SQL database
-- GitHub Copilot access (for the SDK)
 
 ## Setup
 
-1. **Clone the repository**
+1. **Install the GitHub Copilot CLI**
+   
+   Follow the [Copilot CLI installation guide](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) and verify it's available:
+   ```bash
+   copilot --version
+   ```
+
+2. **Clone the repository**
    ```bash
    git clone <repository-url>
    cd copilot-demo
    ```
 
-2. **Configure the database connection**
+3. **Configure the database connection**
    
    Copy the template configuration file:
    ```bash
@@ -48,12 +56,12 @@ A command-line database assistant powered by GitHub Copilot SDK that allows you 
    }
    ```
 
-3. **Restore dependencies**
+4. **Restore dependencies**
    ```bash
    dotnet restore
    ```
 
-4. **Run the application**
+5. **Run the application**
    ```bash
    dotnet run
    ```
@@ -100,28 +108,40 @@ The `DatabaseAssistant` section in `appsettings.json` allows you to customize th
 - **KeyTables**: Documentation of important tables and their columns
 - **QueryGuidelines**: Database-specific query best practices
 
+## How It Works
+
+The GitHub Copilot SDK communicates with the Copilot CLI via JSON-RPC. The SDK manages the CLI process lifecycle automatically:
+
+```
+Your Application (.NET)
+       ↓
+  Copilot SDK Client
+       ↓ JSON-RPC
+  Copilot CLI (server mode)
+```
+
 ## Project Structure
 
 ```
 copilot-demo/
-├── Program.cs              # Main application entry point
-├── CopilotDemo.csproj      # .NET project file
-├── CopilotDemo.sln         # Visual Studio solution
-├── appsettings.json        # Configuration (not tracked in git)
-├── appsettings.template.json # Configuration template
-└── package.json            # Node.js dependencies (for SDK)
+├── Program.cs                # Main application entry point
+├── CopilotDemo.csproj        # .NET project file
+├── CopilotDemo.sln           # Visual Studio solution
+├── appsettings.json          # Configuration (not tracked in git)
+└── appsettings.template.json # Configuration template
 ```
 
 ## Dependencies
 
-### .NET Packages
 - `GitHub.Copilot.SDK` - GitHub Copilot integration
 - `Microsoft.Data.SqlClient` - SQL Server connectivity
 - `Microsoft.Extensions.Configuration` - Configuration management
 
-### Node.js Packages
-- `@github/copilot-sdk` - GitHub Copilot SDK
-- `tsx` - TypeScript execution
+## Resources
+
+- [GitHub Copilot SDK Repository](https://github.com/github/copilot-sdk)
+- [SDK Getting Started Guide](https://github.com/github/copilot-sdk/blob/main/docs/getting-started.md)
+- [.NET Cookbook Examples](https://github.com/github/copilot-sdk/blob/main/cookbook/dotnet/README.md)
 
 ## License
 
